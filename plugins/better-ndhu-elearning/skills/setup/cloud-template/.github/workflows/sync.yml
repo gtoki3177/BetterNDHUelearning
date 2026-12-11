@@ -27,6 +27,7 @@ jobs:
       firebase_uid: ${{ vars.FIREBASE_UID }}
       dept_label: ${{ vars.DEPT_LABEL || '系上' }}
       dept_pattern: ${{ vars.DEPT_PATTERN || '系辦' }}
+      gcal_id: ${{ vars.GCAL_ID || '' }}          # 選用：作業期限寫進 Google 日曆 (見 engine/calendar_sync.py)
     secrets:
       MOODLE_USERNAME: ${{ secrets.MOODLE_USERNAME }}
       MOODLE_PASSWORD: ${{ secrets.MOODLE_PASSWORD }}
