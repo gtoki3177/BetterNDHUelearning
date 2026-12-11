@@ -8,6 +8,7 @@
 | `moodle_sync.py`、`mail_sync.py` | 同步程式（跟電腦版同一份，密碼改從環境變數讀、e學苑 session 可沿用） |
 | `cloud_push.py` | 同步前從 Firestore 取回上一版、同步後寫回 |
 | `summaries.py` | 選用：使用者設了 `SUMMARY_MODEL` 等 secrets 時，同步完用 API 替需注意的新信寫摘要（OpenAI 相容 / Anthropic / 指令列） |
+| `calendar_sync.py` | 選用：caller 傳了 `gcal_id` 時，把 Firestore 裡的作業期限寫進 Google 日曆（只讀 Firestore，不用連 e學苑）。日曆要共用給服務帳戶、權限「變更活動」，並在 Google Cloud 專案啟用 Google Calendar API |
 | `config.cloud.ini` | 設定範本，workflow 會把帳號和系所填進去 |
 
 ## 版本

@@ -36,6 +36,10 @@ on:
         description: "雲端要不要同步 e學苑：學校只開放校內連線時設 false (只同步信箱)，e學苑交給電腦經 VPN 同步"
         type: boolean
         default: true
+      gcal_id:
+        description: "選用：把作業期限寫進這個 Google 日曆 (日曆 ID)。日曆要共用給服務帳戶、權限「變更活動」；空白 = 不寫日曆"
+        type: string
+        default: ""
     secrets:
       MOODLE_USERNAME:
         required: false
@@ -174,6 +178,18 @@ jobs:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           FIREBASE_UID: ${{ inputs.firebase_uid }}
         run: python cloud_push.py push --dir . --source actions
+
+      - name: Calendar sync
+        # 選用：caller 傳了 gcal_id 才跑。只讀 Firestore 的 dash/data，不連 e學苑，所以學校擋國外連線時
+        # 也能把電腦推上來的作業期限寫進日曆。失敗不影響同步結果。
+        if: always() && inputs.mail_month == '' && inputs.submit_id == '' && inputs.gcal_id != ''
+        continue-on-error: true
+        working-directory: src/engine
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          FIREBASE_UID: ${{ inputs.firebase_uid }}
+          GCAL_ID: ${{ inputs.gcal_id }}
+        run: python calendar_sync.py
 
       - name: Mail summaries
         # 選用：caller repo 設了 SUMMARY_MODEL (和 SUMMARY_BASE_URL、SUMMARY_API_KEY…) 這幾個 secret 才會跑。
